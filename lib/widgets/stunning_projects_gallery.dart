@@ -99,8 +99,6 @@ class _StunningProjectsGalleryState extends State<StunningProjectsGallery>
             'A comprehensive logistics application that revolutionizes goods transportation through a unique space-sharing model. The app optimizes unused cargo space, reduces costs, and increases vehicle efficiency by connecting users who need transportation with providers who have available space.',
         techStack: ['Flutter', 'Firebase', 'Dart', 'Cloud Firestore'],
         category: ProjectCategory.mobileApps,
-        thumbnailUrl: '',
-        screenshots: ['', ''],
         githubUrl: 'https://github.com/suvetha-chandru',
         duration: '1 month',
         features: [
@@ -122,8 +120,6 @@ class _StunningProjectsGalleryState extends State<StunningProjectsGallery>
             'An interactive learning app that combines traditional study resources with AI-powered assistance. Users can access videos, images, and text-based study material, practice through quizzes of varying difficulty (easy, intermediate, hard), and even attempt AI-generated quizzes. Gemini AI integration provides real-time explanations and guidance, making learning Flutter more effective and personalized.',
         techStack: ['Flutter', 'Firebase', 'Gemini AI'],
         category: ProjectCategory.mobileApps,
-        thumbnailUrl: '',
-        screenshots: ['', '', ''],
         githubUrl: 'https://github.com/suvetha-chandru',
         duration: '1 month',
         features: [
@@ -147,8 +143,6 @@ class _StunningProjectsGalleryState extends State<StunningProjectsGallery>
             'A comprehensive finance tracking application designed to meet specific client requirements. The app provides detailed monitoring of income, expenses, savings, and budgets with intuitive visualizations and reporting features for personal financial management.',
         techStack: ['Flutter', 'Firebase',' Dart', 'Cloud Firestore'],
         category: ProjectCategory.mobileApps,
-        thumbnailUrl: '',
-        screenshots: ['', ''],
         githubUrl: 'https://github.com/suvetha-chandru',
         duration: '1 month',
         features: [

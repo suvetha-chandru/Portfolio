@@ -5,7 +5,7 @@ class SEOHelper {
   static void setupMetaTags() {
     if (kIsWeb) {
       _setMetaTag('description', 
-        'Naandhaan - Passionate Flutter Developer creating beautiful and functional mobile experiences. Explore my portfolio of innovative Flutter apps and mobile solutions.');
+        'Suvetha Chandru - Passionate Flutter Developer creating beautiful and functional mobile experiences. Explore my portfolio of innovative Flutter apps and mobile solutions.');
       
       _setMetaTag('keywords', 
         'Flutter Developer, Mobile App Developer, Dart Programming, Cross-platform Development, UI/UX Design, Mobile Applications, Flutter Apps, Portfolio, Naandhaan');

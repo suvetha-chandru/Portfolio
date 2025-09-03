@@ -189,6 +189,7 @@ Widget build(BuildContext context) {
                             child: Stack(
                               children: [
                                 // Thumbnail Image
+                                // Thumbnail Image
                                 Container(
                                   width: double.infinity,
                                   decoration: BoxDecoration(
@@ -201,29 +202,9 @@ Widget build(BuildContext context) {
                                       ],
                                     ),
                                   ),
-                                  child: widget.project.thumbnailUrl.isEmpty
-                                      ? Center(
-                                          child: Icon(
-                                            _getCategoryIcon(),
-                                            size: 60, // Reduced size
-                                            color: Colors.white.withOpacity(0.8),
-                                          ),
-                                        )
-                                      : Image.network(
-                                          widget.project.thumbnailUrl,
-                                          fit: BoxFit.cover,
-                                          errorBuilder: (context, error, stackTrace) {
-                                            return Center(
-                                              child: Icon(
-                                                _getCategoryIcon(),
-                                                size: 60, // Reduced size
-                                                color: Colors.white.withOpacity(0.8),
-                                              ),
-                                            );
-                                          },
-                                        ),
+                                  
                                 ),
-                                
+
                                 // Hover Overlay
                                 AnimatedOpacity(
                                   opacity: _overlayAnimation.value,

@@ -12,8 +12,6 @@ class ProjectData {
   final String fullDescription;
   final List<String> techStack;
   final ProjectCategory category;
-  final String thumbnailUrl;
-  final List<String> screenshots;
   final String? githubUrl;
   final String? liveUrl;
   final String duration;
@@ -27,8 +25,6 @@ class ProjectData {
     required this.fullDescription,
     required this.techStack,
     required this.category,
-    required this.thumbnailUrl,
-    required this.screenshots,
     this.githubUrl,
     this.liveUrl,
     required this.duration,
