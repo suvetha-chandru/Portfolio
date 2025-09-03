@@ -8,11 +8,11 @@ class ProjectCard extends StatefulWidget {
   final bool isVisible;
 
   const ProjectCard({
-    Key? key,
+    super.key,
     required this.project,
     required this.onTap,
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<ProjectCard> createState() => _ProjectCardState();
@@ -126,173 +126,136 @@ class _ProjectCardState extends State<ProjectCard>
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return SlideTransition(
-      position: _slideAnimation,
-      child: FadeTransition(
-        opacity: _fadeAnimation,
-        child: MouseRegion(
-          onEnter: (_) {
-            setState(() {
-              _isHovered = true;
-            });
-            _hoverController.forward();
-          },
-          onExit: (_) {
-            setState(() {
-              _isHovered = false;
-            });
-            _hoverController.reverse();
-          },
-          child: GestureDetector(
-            onTap: widget.onTap,
-            child: AnimatedBuilder(
-              animation: Listenable.merge([
-                _scaleAnimation,
-                _elevationAnimation,
-                _overlayAnimation,
-              ]),
-              builder: (context, child) {
-                return Transform.scale(
-                  scale: _scaleAnimation.value,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: _getCategoryColor().withOpacity(0.2),
-                          blurRadius: _elevationAnimation.value,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Project Thumbnail with Overlay
-                            Expanded(
-                              flex: 3,
-                              child: Stack(
-                                children: [
-                                  // Thumbnail Image
-                                  Container(
+  // ... existing code ...
+
+@override
+Widget build(BuildContext context) {
+  return SlideTransition(
+    position: _slideAnimation,
+    child: FadeTransition(
+      opacity: _fadeAnimation,
+      child: MouseRegion(
+        onEnter: (_) {
+          setState(() {
+            _isHovered = true;
+          });
+          _hoverController.forward();
+        },
+        onExit: (_) {
+          setState(() {
+            _isHovered = false;
+          });
+          _hoverController.reverse();
+        },
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedBuilder(
+            animation: Listenable.merge([
+              _scaleAnimation,
+              _elevationAnimation,
+              _overlayAnimation,
+            ]),
+            builder: (context, child) {
+              return Transform.scale(
+                scale: _scaleAnimation.value,
+                child: Container(
+                  constraints: BoxConstraints(
+                    maxWidth: 400, // Add max width constraint
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: _getCategoryColor().withOpacity(0.2),
+                        blurRadius: _elevationAnimation.value,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min, // Add this
+                        children: [
+                          // Project Thumbnail with Overlay
+                          AspectRatio(
+                            aspectRatio: 16/9, // Fixed aspect ratio
+                            child: Stack(
+                              children: [
+                                // Thumbnail Image
+                                Container(
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [
+                                        _getCategoryColor(),
+                                        _getCategoryColor().withOpacity(0.7),
+                                      ],
+                                    ),
+                                  ),
+                                  child: widget.project.thumbnailUrl.isEmpty
+                                      ? Center(
+                                          child: Icon(
+                                            _getCategoryIcon(),
+                                            size: 60, // Reduced size
+                                            color: Colors.white.withOpacity(0.8),
+                                          ),
+                                        )
+                                      : Image.network(
+                                          widget.project.thumbnailUrl,
+                                          fit: BoxFit.cover,
+                                          errorBuilder: (context, error, stackTrace) {
+                                            return Center(
+                                              child: Icon(
+                                                _getCategoryIcon(),
+                                                size: 60, // Reduced size
+                                                color: Colors.white.withOpacity(0.8),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                ),
+                                
+                                // Hover Overlay
+                                AnimatedOpacity(
+                                  opacity: _overlayAnimation.value,
+                                  duration: const Duration(milliseconds: 300),
+                                  child: Container(
                                     width: double.infinity,
+                                    height: double.infinity,
                                     decoration: BoxDecoration(
                                       gradient: LinearGradient(
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
                                         colors: [
-                                          _getCategoryColor(),
-                                          _getCategoryColor().withOpacity(0.7),
+                                          Colors.black.withOpacity(0.4),
+                                          Colors.black.withOpacity(0.8),
                                         ],
                                       ),
                                     ),
-                                    child: widget.project.thumbnailUrl.isEmpty
-                                        ? Center(
-                                            child: Icon(
-                                              _getCategoryIcon(),
-                                              size: 80,
-                                              color: Colors.white.withOpacity(0.8),
-                                            ),
-                                          )
-                                        : Image.network(
-                                            widget.project.thumbnailUrl,
-                                            fit: BoxFit.cover,
-                                            errorBuilder: (context, error, stackTrace) {
-                                              return Center(
-                                                child: Icon(
-                                                  _getCategoryIcon(),
-                                                  size: 80,
-                                                  color: Colors.white.withOpacity(0.8),
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                  ),
-                                  
-                                  // Hover Overlay
-                                  AnimatedOpacity(
-                                    opacity: _overlayAnimation.value,
-                                    duration: const Duration(milliseconds: 300),
-                                    child: Container(
-                                      width: double.infinity,
-                                      height: double.infinity,
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            Colors.black.withOpacity(0.4),
-                                            Colors.black.withOpacity(0.8),
-                                          ],
-                                        ),
-                                      ),
-                                      child: Center(
-                                        child: Column(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: [
-                                            Icon(
-                                              Icons.visibility,
-                                              color: Colors.white,
-                                              size: 40,
-                                            ),
-                                            const SizedBox(height: 8),
-                                            const Text(
-                                              'View Details',
-                                              style: TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  
-                                  // Category Badge
-                                  Positioned(
-                                    top: 12,
-                                    left: 12,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 6,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: _getCategoryColor(),
-                                        borderRadius: BorderRadius.circular(20),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black.withOpacity(0.2),
-                                            blurRadius: 4,
-                                            offset: const Offset(0, 2),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
+                                    child: Center(
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Icon(
-                                            _getCategoryIcon(),
+                                            Icons.visibility,
                                             color: Colors.white,
-                                            size: 14,
+                                            size: 32, // Reduced size
                                           ),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            widget.project.category.filterName,
-                                            style: const TextStyle(
+                                          const SizedBox(height: 6),
+                                          const Text(
+                                            'View Details',
+                                            style: TextStyle(
                                               color: Colors.white,
-                                              fontSize: 12,
+                                              fontSize: 14, // Reduced font size
                                               fontWeight: FontWeight.w600,
                                             ),
                                           ),
@@ -300,128 +263,168 @@ class _ProjectCardState extends State<ProjectCard>
                                       ),
                                     ),
                                   ),
-                                  
-                                  // Status Badge
-                                  Positioned(
-                                    top: 12,
-                                    right: 12,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 4,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: widget.project.status == 'Completed'
-                                            ? AppTheme.primaryGreen
-                                            : AppTheme.primaryOrange,
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Text(
-                                        widget.project.status,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w600,
+                                ),
+                                
+                                // Category Badge
+                                Positioned(
+                                  top: 8,
+                                  left: 8,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 5,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: _getCategoryColor(),
+                                      borderRadius: BorderRadius.circular(16),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.2),
+                                          blurRadius: 3,
+                                          offset: const Offset(0, 2),
                                         ),
+                                      ],
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          _getCategoryIcon(),
+                                          color: Colors.white,
+                                          size: 12, // Reduced size
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          widget.project.category.filterName,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 11, // Reduced font size
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                
+                                // Status Badge
+                                Positioned(
+                                  top: 8,
+                                  right: 8,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: widget.project.status == 'Completed'
+                                          ? AppTheme.primaryGreen
+                                          : AppTheme.primaryOrange,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: Text(
+                                      widget.project.status,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 9, // Reduced font size
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            
-                            // Project Info
-                            Expanded(
-                              flex: 2,
-                              child: Padding(
-                                padding: const EdgeInsets.all(20),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    // Project Title
-                                    Text(
-                                      widget.project.title,
-                                      style: const TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                        color: AppTheme.darkText,
+                          ),
+                          
+                          // Project Info
+                          Padding(
+                            padding: const EdgeInsets.all(16), // Reduced padding
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Project Title
+                                Text(
+                                  widget.project.title,
+                                  style: const TextStyle(
+                                    fontSize: 16, // Reduced font size
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.darkText,
+                                  ),
+                                  maxLines: 2, // Increased max lines
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                
+                                const SizedBox(height: 6),
+                                
+                                // Project Description
+                                Text(
+                                  widget.project.description,
+                                  style: const TextStyle(
+                                    fontSize: 13, // Reduced font size
+                                    color: AppTheme.lightText,
+                                    height: 1.3,
+                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                
+                                const SizedBox(height: 12),
+                                
+                                // Tech Stack Preview
+                                Wrap(
+                                  spacing: 4, // Reduced spacing
+                                  runSpacing: 4, // Reduced run spacing
+                                  children: widget.project.techStack.take(3).map((tech) {
+                                    return Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, // Reduced padding
+                                        vertical: 2, // Reduced padding
                                       ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    
-                                    const SizedBox(height: 8),
-                                    
-                                    // Project Description
-                                    Text(
-                                      widget.project.description,
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        color: AppTheme.lightText,
-                                        height: 1.4,
-                                      ),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    
-                                    const Spacer(),
-                                    
-                                    // Tech Stack Preview
-                                    Wrap(
-                                      spacing: 6,
-                                      runSpacing: 6,
-                                      children: widget.project.techStack.take(3).map((tech) {
-                                        return Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 8,
-                                            vertical: 4,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: _getCategoryColor().withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(12),
-                                            border: Border.all(
-                                              color: _getCategoryColor().withOpacity(0.3),
-                                            ),
-                                          ),
-                                          child: Text(
-                                            tech,
-                                            style: TextStyle(
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w500,
-                                              color: _getCategoryColor(),
-                                            ),
-                                          ),
-                                        );
-                                      }).toList(),
-                                    ),
-                                    
-                                    if (widget.project.techStack.length > 3)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 6),
-                                        child: Text(
-                                          '+${widget.project.techStack.length - 3} more',
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: _getCategoryColor(),
-                                            fontWeight: FontWeight.w500,
-                                          ),
+                                      decoration: BoxDecoration(
+                                        color: _getCategoryColor().withOpacity(0.1),
+                                        borderRadius: BorderRadius.circular(10),
+                                        border: Border.all(
+                                          color: _getCategoryColor().withOpacity(0.3),
                                         ),
                                       ),
-                                  ],
+                                      child: Text(
+                                        tech,
+                                        style: TextStyle(
+                                          fontSize: 10, // Reduced font size
+                                          fontWeight: FontWeight.w500,
+                                          color: _getCategoryColor(),
+                                        ),
+                                      ),
+                                    );
+                                  }).toList(),
                                 ),
-                              ),
+                                
+                                if (widget.project.techStack.length > 3)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4),
+                                    child: Text(
+                                      '+${widget.project.techStack.length - 3} more',
+                                      style: TextStyle(
+                                        fontSize: 10, // Reduced font size
+                                        color: _getCategoryColor(),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }

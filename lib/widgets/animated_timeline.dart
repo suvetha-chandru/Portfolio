@@ -25,11 +25,11 @@ class AnimatedTimeline extends StatefulWidget {
   final bool isVisible;
 
   const AnimatedTimeline({
-    Key? key,
+    super.key,
     required this.items,
     required this.sectionTitle,
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<AnimatedTimeline> createState() => _AnimatedTimelineState();
@@ -118,7 +118,7 @@ class _AnimatedTimelineState extends State<AnimatedTimeline>
               ),
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -129,10 +129,10 @@ class TimelineItem extends StatelessWidget {
   final bool isLast;
 
   const TimelineItem({
-    Key? key,
+    super.key,
     required this.data,
     this.isLast = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

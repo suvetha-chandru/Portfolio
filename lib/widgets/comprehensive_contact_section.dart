@@ -5,7 +5,7 @@ import '../widgets/animated_contact_form.dart';
 import '../widgets/contact_info_cards.dart';
 
 class ComprehensiveContactSection extends StatefulWidget {
-  const ComprehensiveContactSection({Key? key}) : super(key: key);
+  const ComprehensiveContactSection({super.key});
 
   @override
   State<ComprehensiveContactSection> createState() => _ComprehensiveContactSectionState();
@@ -401,62 +401,64 @@ class _ComprehensiveContactSectionState extends State<ComprehensiveContactSectio
     );
   }
 
-  Widget _buildContactInfoColumn() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'Contact Information',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: AppTheme.primaryPurple,
-          ),
+
+Widget _buildContactInfoColumn() {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min, // Add this
+    children: [
+      const Text(
+        'Contact Information',
+        style: TextStyle(
+          fontSize: 24, // Reduced font size
+          fontWeight: FontWeight.bold,
+          color: AppTheme.primaryPurple,
         ),
-        const SizedBox(height: 16),
-        const Text(
-          'Feel free to reach out through any of these channels. I typically respond within 24 hours.',
-          style: TextStyle(
-            fontSize: 16,
-            color: AppTheme.lightText,
-            height: 1.5,
-          ),
+      ),
+      const SizedBox(height: 12), // Reduced spacing
+      const Text(
+        'Feel free to reach out through any of these channels. I typically respond within 24 hours.',
+        style: TextStyle(
+          fontSize: 14, // Reduced font size
+          color: AppTheme.lightText,
+          height: 1.4, // Reduced height
         ),
-        const SizedBox(height: 32),
-        
-        ContactInfoCard(
-          icon: Icons.email_rounded,
-          title: 'Email',
-          value: 'suvethachandru07@gmail.com',
-          subtitle: 'Send me an email anytime',
-          primaryColor: AppTheme.primaryPurple,
-          secondaryColor: AppTheme.primaryGreen,
-          isVisible: _isContactInfoVisible,
-          onTap: _launchEmail,
-        ),
-        
-        ContactInfoCard(
-          icon: Icons.school_rounded,
-          title: 'Education',
-          value: 'M.Sc. Computer Science',
-          subtitle: 'Bharathidasan University',
-          primaryColor: AppTheme.primaryGreen,
-          secondaryColor: AppTheme.primaryPurple,
-          isVisible: _isContactInfoVisible,
-        ),
-        
-        ContactInfoCard(
-          icon: Icons.schedule_rounded,
-          title: 'Response Time',
-          value: 'Within 24 hours',
-          subtitle: 'I\'ll get back to you quickly',
-          primaryColor: AppTheme.primaryOrange,
-          secondaryColor: AppTheme.primaryPurple,
-          isVisible: _isContactInfoVisible,
-        ),
-      ],
-    );
-  }
+      ),
+      const SizedBox(height: 24), // Reduced spacing
+      
+      ContactInfoCard(
+        icon: Icons.email_rounded,
+        title: 'Email',
+        value: 'suvethachandru07@gmail.com',
+        subtitle: 'Send me an email anytime',
+        primaryColor: AppTheme.primaryPurple,
+        secondaryColor: AppTheme.primaryGreen,
+        isVisible: _isContactInfoVisible,
+        onTap: _launchEmail,
+      ),
+      
+      ContactInfoCard(
+        icon: Icons.school_rounded,
+        title: 'Education',
+        value: 'M.Sc. Computer Science',
+        subtitle: 'Bharathidasan University',
+        primaryColor: AppTheme.primaryGreen,
+        secondaryColor: AppTheme.primaryPurple,
+        isVisible: _isContactInfoVisible,
+      ),
+      
+      ContactInfoCard(
+        icon: Icons.schedule_rounded,
+        title: 'Response Time',
+        value: 'Within 24 hours',
+        subtitle: 'I\'ll get back to you quickly',
+        primaryColor: AppTheme.primaryOrange,
+        secondaryColor: AppTheme.primaryPurple,
+        isVisible: _isContactInfoVisible,
+      ),
+    ],
+  );
+}
 
   Widget _buildContactForm() {
     return Container(

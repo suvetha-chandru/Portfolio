@@ -7,10 +7,10 @@ class DownloadResumeButton extends StatefulWidget {
   final VoidCallback? onPressed;
 
   const DownloadResumeButton({
-    Key? key,
+    super.key,
     required this.resumeUrl,
     this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   State<DownloadResumeButton> createState() => _DownloadResumeButtonState();
@@ -198,12 +198,12 @@ class InteractiveCard extends StatefulWidget {
   final Color? backgroundColor;
 
   const InteractiveCard({
-    Key? key,
+    super.key,
     required this.child,
     this.onTap,
     this.padding,
     this.backgroundColor,
-  }) : super(key: key);
+  });
 
   @override
   State<InteractiveCard> createState() => _InteractiveCardState();

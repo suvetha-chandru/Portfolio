@@ -12,7 +12,7 @@ class AnimatedFormField extends StatefulWidget {
   final bool isVisible;
 
   const AnimatedFormField({
-    Key? key,
+    super.key,
     required this.label,
     required this.hint,
     required this.icon,
@@ -21,7 +21,7 @@ class AnimatedFormField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.maxLines = 1,
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<AnimatedFormField> createState() => _AnimatedFormFieldState();
@@ -246,12 +246,12 @@ class SubmitButton extends StatefulWidget {
   final bool isError;
 
   const SubmitButton({
-    Key? key,
+    super.key,
     required this.onPressed,
     this.isLoading = false,
     this.isSuccess = false,
     this.isError = false,
-  }) : super(key: key);
+  });
 
   @override
   State<SubmitButton> createState() => _SubmitButtonState();

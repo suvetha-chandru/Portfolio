@@ -91,6 +91,7 @@ class _AnimatedSectionState extends State<AnimatedSection>
 // Simple visibility detector (basic implementation)
 class VisibilityDetector extends StatefulWidget {
   final Widget child;
+  @override
   final Key key;
   final Function(VisibilityInfo) onVisibilityChanged;
 

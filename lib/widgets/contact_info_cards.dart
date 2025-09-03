@@ -12,7 +12,7 @@ class ContactInfoCard extends StatefulWidget {
   final bool isVisible;
 
   const ContactInfoCard({
-    Key? key,
+    super.key,
     required this.icon,
     required this.title,
     required this.value,
@@ -21,7 +21,7 @@ class ContactInfoCard extends StatefulWidget {
     required this.secondaryColor,
     this.onTap,
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<ContactInfoCard> createState() => _ContactInfoCardState();
@@ -100,139 +100,146 @@ class _ContactInfoCardState extends State<ContactInfoCard>
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return SlideTransition(
-      position: _slideAnimation,
-      child: FadeTransition(
-        opacity: _fadeAnimation,
-        child: MouseRegion(
-          onEnter: (_) {
-            setState(() {
-              _isHovered = true;
-            });
-            _hoverController.forward();
-          },
-          onExit: (_) {
-            setState(() {
-              _isHovered = false;
-            });
-            _hoverController.reverse();
-          },
-          child: GestureDetector(
-            onTap: widget.onTap,
-            child: AnimatedBuilder(
-              animation: Listenable.merge([_scaleAnimation, _elevationAnimation]),
-              builder: (context, child) {
-                return Transform.scale(
-                  scale: _scaleAnimation.value,
+@override
+Widget build(BuildContext context) {
+  return SlideTransition(
+    position: _slideAnimation,
+    child: FadeTransition(
+      opacity: _fadeAnimation,
+      child: MouseRegion(
+        onEnter: (_) {
+          setState(() {
+            _isHovered = true;
+          });
+          _hoverController.forward();
+        },
+        onExit: (_) {
+          setState(() {
+            _isHovered = false;
+          });
+          _hoverController.reverse();
+        },
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedBuilder(
+            animation: Listenable.merge([_scaleAnimation, _elevationAnimation]),
+            builder: (context, child) {
+              return Transform.scale(
+                scale: _scaleAnimation.value,
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 16), // Reduced margin
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16), // Reduced radius
+                    boxShadow: [
+                      BoxShadow(
+                        color: widget.primaryColor.withOpacity(0.2),
+                        blurRadius: _elevationAnimation.value,
+                        offset: const Offset(0, 4), // Reduced offset
+                      ),
+                    ],
+                  ),
                   child: Container(
-                    margin: const EdgeInsets.only(bottom: 20),
+                    padding: const EdgeInsets.all(20), // Reduced padding
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: widget.primaryColor.withOpacity(0.2),
-                          blurRadius: _elevationAnimation.value,
-                          offset: const Offset(0, 6),
+                      color: const Color(0xFFF8F9FA),
+                      borderRadius: BorderRadius.circular(16), // Reduced radius
+                      border: Border.all(
+                        color: _isHovered 
+                            ? widget.primaryColor.withOpacity(0.3)
+                            : Colors.grey.withOpacity(0.1),
+                        width: 1, // Reduced width
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        // Icon Container
+                        Container(
+                          width: 50, // Reduced size
+                          height: 50, // Reduced size
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF6366F1),
+                            borderRadius: BorderRadius.circular(12), // Reduced radius
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF6366F1).withOpacity(0.2),
+                                blurRadius: 6, // Reduced blur
+                                offset: const Offset(0, 3), // Reduced offset
+                              ),
+                            ],
+                          ),
+                          child: Icon(
+                            widget.icon,
+                            color: Colors.white,
+                            size: 24, // Reduced size
+                          ),
                         ),
+                        
+                        const SizedBox(width: 16), // Reduced spacing
+                        
+                        // Content
+                        Expanded( // Added Expanded to prevent overflow
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                widget.title,
+                                style: const TextStyle(
+                                  fontSize: 14, // Reduced font size
+                                  fontWeight: FontWeight.w600,
+                                  color: AppTheme.darkText,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 3), // Reduced spacing
+                              Text(
+                                widget.value,
+                                style: TextStyle(
+                                  fontSize: 13, // Reduced font size
+                                  fontWeight: FontWeight.w500,
+                                  color: widget.primaryColor,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 2), // Reduced spacing
+                              Text(
+                                widget.subtitle,
+                                style: const TextStyle(
+                                  fontSize: 11, // Reduced font size
+                                  color: AppTheme.lightText,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        
+                        // Arrow Icon
+                        if (widget.onTap != null)
+                          AnimatedRotation(
+                            turns: _isHovered ? 0.125 : 0,
+                            duration: const Duration(milliseconds: 200),
+                            child: Icon(
+                              Icons.arrow_forward_ios,
+                              color: widget.primaryColor,
+                              size: 14, // Reduced size
+                            ),
+                          ),
                       ],
                     ),
-                    child: Container(
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF8F9FA),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: _isHovered 
-                              ? widget.primaryColor.withOpacity(0.3)
-                              : Colors.grey.withOpacity(0.1),
-                          width: 2,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          // Icon Container
-                          Container(
-                            width: 60,
-                            height: 60,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFF6366F1),
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: const Color(0xFF6366F1).withOpacity(0.2),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Icon(
-                              widget.icon,
-                              color: Colors.white,
-                              size: 28,
-                            ),
-                          ),
-                          
-                          const SizedBox(width: 20),
-                          
-                          // Content
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.title,
-                                  style: const TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppTheme.darkText,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  widget.value,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: widget.primaryColor,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  widget.subtitle,
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: AppTheme.lightText,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          
-                          // Arrow Icon
-                          if (widget.onTap != null)
-                            AnimatedRotation(
-                              turns: _isHovered ? 0.125 : 0,
-                              duration: const Duration(milliseconds: 200),
-                              child: Icon(
-                                Icons.arrow_forward_ios,
-                                color: widget.primaryColor,
-                                size: 16,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }
 
 class SocialMediaLink extends StatefulWidget {
@@ -244,14 +251,14 @@ class SocialMediaLink extends StatefulWidget {
   final bool isVisible;
 
   const SocialMediaLink({
-    Key? key,
+    super.key,
     required this.icon,
     required this.platform,
     required this.url,
     required this.primaryColor,
     required this.secondaryColor,
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<SocialMediaLink> createState() => _SocialMediaLinkState();
@@ -392,12 +399,12 @@ class LocationDisplay extends StatefulWidget {
   final bool isVisible;
 
   const LocationDisplay({
-    Key? key,
+    super.key,
     required this.city,
     required this.country,
     required this.description,
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<LocationDisplay> createState() => _LocationDisplayState();

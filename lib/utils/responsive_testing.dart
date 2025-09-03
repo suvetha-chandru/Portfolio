@@ -92,9 +92,9 @@ class ResponsiveTestWidget extends StatefulWidget {
   final Widget child;
   
   const ResponsiveTestWidget({
-    Key? key,
+    super.key,
     required this.child,
-  }) : super(key: key);
+  });
 
   @override
   State<ResponsiveTestWidget> createState() => _ResponsiveTestWidgetState();

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
 import '../utils/responsive_layout.dart';
 
 class ModernNavHeader extends StatefulWidget {

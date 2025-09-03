@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'dart:html' as html;
 
 class SEOHelper {
@@ -402,7 +401,7 @@ class AccessibilityHelper {
         final modals = html.document.querySelectorAll('.modal, .dialog');
         for (final modal in modals) {
           if (modal.style.display != 'none') {
-            (modal as html.Element).style.display = 'none';
+            (modal).style.display = 'none';
             break;
           }
         }

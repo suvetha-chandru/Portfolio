@@ -10,14 +10,14 @@ class AnimatedProgressBar extends StatefulWidget {
   final bool isVisible;
 
   const AnimatedProgressBar({
-    Key? key,
+    super.key,
     required this.title,
     required this.percentage,
     this.backgroundColor = Colors.grey,
     this.progressColor = AppTheme.primaryPurple,
     this.animationDuration = const Duration(milliseconds: 1500),
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<AnimatedProgressBar> createState() => _AnimatedProgressBarState();
@@ -174,10 +174,10 @@ class SkillsSection extends StatefulWidget {
   final bool isVisible;
 
   const SkillsSection({
-    Key? key,
+    super.key,
     required this.skills,
     this.isVisible = false,
-  }) : super(key: key);
+  });
 
   @override
   State<SkillsSection> createState() => _SkillsSectionState();
@@ -203,7 +203,7 @@ class _SkillsSectionState extends State<SkillsSection> {
               percentage: skill.percentage,
               progressColor: skill.color,
               isVisible: widget.isVisible,
-            )).toList(),
+            )),
       ],
     );
   }

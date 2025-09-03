@@ -3,7 +3,6 @@ import '../theme/app_theme.dart';
 import '../utils/responsive_layout.dart';
 import '../widgets/animated_particle_background.dart';
 import '../widgets/typewriter_text.dart';
-import '../widgets/floating_social_icons.dart';
 import '../widgets/profile_photo.dart';
 
 class ImpressiveHeroSection extends StatefulWidget {
@@ -93,9 +92,9 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
       child: AnimatedParticleBackground(
         particleCount: ResponsiveLayout.valueWhen(
           context: context,
-          mobile: 15, // Reduced from 30
-          tablet: 25, // Reduced from 40
-          desktop: 35, // Reduced from 50
+          mobile: 15,
+          tablet: 25,
+          desktop: 35,
         ).round(),
         particleColor: Colors.white,
         child: Stack(
@@ -179,6 +178,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
 
   Widget _buildDesktopLayout() {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         // Left side - Text content
         Expanded(
@@ -192,7 +192,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           ),
         ),
         
-        const SizedBox(width: 80),
+        const SizedBox(width: 60), // Reduced spacing
         
         // Right side - Profile photo
         Expanded(
@@ -209,68 +209,70 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
   }
 
   Widget _buildMobileLayout() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        // Profile photo
-        FadeTransition(
-          opacity: _fadeAnimation,
-          child: _buildProfileSection(),
-        ),
-        
-        const SizedBox(height: 40),
-        
-        // Text content
-        SlideTransition(
-          position: _slideAnimation,
-          child: FadeTransition(
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(vertical: 40),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // Profile photo
+          FadeTransition(
             opacity: _fadeAnimation,
-            child: _buildTextContent(),
+            child: _buildProfileSection(),
           ),
-        ),
-        
-        const SizedBox(height: 30),
-        
-        // Social icons for mobile
-        FadeTransition(
-          opacity: _fadeAnimation,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: _getSocialIcons().map((socialIcon) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Container(
-                  width: 50,
-                  height: 50,
+          
+          const SizedBox(height: 30), // Reduced spacing
+          
+          // Text content
+          SlideTransition(
+            position: _slideAnimation,
+            child: FadeTransition(
+              opacity: _fadeAnimation,
+              child: _buildTextContent(),
+            ),
+          ),
+          
+          const SizedBox(height: 24), // Reduced spacing
+          
+          // Social icons for mobile
+          FadeTransition(
+            opacity: _fadeAnimation,
+            child: Wrap(
+              spacing: 12, // Reduced spacing
+              runSpacing: 12,
+              alignment: WrapAlignment.center,
+              children: _getSocialIcons().map((socialIcon) {
+                return Container(
+                  width: 44, // Reduced size
+                  height: 44, // Reduced size
                   decoration: BoxDecoration(
                     color: socialIcon.color,
-                    borderRadius: BorderRadius.circular(25),
+                    borderRadius: BorderRadius.circular(22),
                     boxShadow: [
                       BoxShadow(
                         color: socialIcon.color.withOpacity(0.3),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
                       ),
                     ],
                   ),
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(25),
+                      borderRadius: BorderRadius.circular(22),
                       onTap: socialIcon.onTap,
                       child: Icon(
                         socialIcon.icon,
                         color: Colors.white,
-                        size: 25,
+                        size: 20, // Reduced size
                       ),
                     ),
                   ),
-                ),
-              );
-            }).toList(),
+                );
+              }).toList(),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -284,17 +286,16 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           child: ProfilePhoto(
             size: ResponsiveLayout.valueWhen(
               context: context,
-              mobile: 250.0,
-              tablet: 300.0,
-              desktop: 350.0,
+              mobile: 200.0, // Reduced size
+              tablet: 250.0, // Reduced size
+              desktop: 300.0, // Reduced size
             ),
             borderColors: [
               AppTheme.primaryOrange,
               AppTheme.primaryPurple,
               AppTheme.primaryGreen,
             ],
-            // Add your profile image URL here
-            imageUrl: 'assets/images/me.jpg', // Updated to match the actual image file
+            imageUrl: 'assets/images/me.jpg',
           ),
         );
       },
@@ -306,6 +307,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
       crossAxisAlignment: ResponsiveLayout.isDesktop(context)
           ? CrossAxisAlignment.start
           : CrossAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
         // Greeting
         TweenAnimationBuilder(
@@ -313,23 +315,26 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           tween: Tween<double>(begin: 0, end: 1),
           builder: (context, double value, child) {
             return Transform.translate(
-              offset: Offset(0, 30 * (1 - value)),
+              offset: Offset(0, 20 * (1 - value)), // Reduced offset
               child: Opacity(
                 opacity: value,
-                child: SolidText(
-                  text: 'Hello, I\'m',
-                  color: Colors.white,
+                child: Text(
+                  'Hello, I\'m',
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontSize: ResponsiveLayout.scaleFontSize(context, 28),
+                    fontSize: ResponsiveLayout.scaleFontSize(context, 24), // Reduced size
                     fontWeight: FontWeight.w500,
+                    color: Colors.white,
                   ),
+                  textAlign: ResponsiveLayout.isDesktop(context) 
+                      ? TextAlign.left 
+                      : TextAlign.center,
                 ),
               ),
             );
           },
         ),
         
-        const SizedBox(height: 16),
+        const SizedBox(height: 12), // Reduced spacing
         
         // Name with gradient effect
         TweenAnimationBuilder(
@@ -337,24 +342,29 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           tween: Tween<double>(begin: 0, end: 1),
           builder: (context, double value, child) {
             return Transform.translate(
-              offset: Offset(0, 40 * (1 - value)),
+              offset: Offset(0, 30 * (1 - value)), // Reduced offset
               child: Opacity(
                 opacity: value,
                 child: Text(
                   'Suvetha Chandru',
                   style: Theme.of(context).textTheme.displayMedium?.copyWith(
-                    fontSize: ResponsiveLayout.scaleFontSize(context, 56),
+                    fontSize: ResponsiveLayout.scaleFontSize(context, 42), // Reduced size
                     fontWeight: FontWeight.bold,
                     height: 1.1,
                     color: Colors.white,
                   ),
+                  textAlign: ResponsiveLayout.isDesktop(context) 
+                      ? TextAlign.left 
+                      : TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             );
           },
         ),
         
-        const SizedBox(height: 24),
+        const SizedBox(height: 20), // Reduced spacing
         
         // Typewriter effect for title
         TweenAnimationBuilder(
@@ -362,7 +372,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           tween: Tween<double>(begin: 0, end: 1),
           builder: (context, double value, child) {
             return Transform.translate(
-              offset: Offset(0, 30 * (1 - value)),
+              offset: Offset(0, 20 * (1 - value)), // Reduced offset
               child: Opacity(
                 opacity: value,
                 child: TypewriterText(
@@ -373,7 +383,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
                     'Frontend Developer',
                   ],
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontSize: ResponsiveLayout.scaleFontSize(context, 32),
+                    fontSize: ResponsiveLayout.scaleFontSize(context, 24), // Reduced size
                     color: AppTheme.primaryBeige,
                     fontWeight: FontWeight.w600,
                   ),
@@ -385,7 +395,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           },
         ),
         
-        const SizedBox(height: 32),
+        const SizedBox(height: 24), // Reduced spacing
         
         // Description
         TweenAnimationBuilder(
@@ -393,7 +403,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           tween: Tween<double>(begin: 0, end: 1),
           builder: (context, double value, child) {
             return Transform.translate(
-              offset: Offset(0, 20 * (1 - value)),
+              offset: Offset(0, 15 * (1 - value)), // Reduced offset
               child: Opacity(
                 opacity: value,
                 child: Text(
@@ -401,20 +411,22 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
                   'using Flutter and Firebase. Passionate about creating user-friendly and efficient solutions '
                   'with a focus on frontend development and seamless user experiences.',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontSize: ResponsiveLayout.scaleFontSize(context, 18),
+                    fontSize: ResponsiveLayout.scaleFontSize(context, 16), // Reduced size
                     color: Colors.white.withOpacity(0.9),
-                    height: 1.6,
+                    height: 1.5, // Reduced height
                   ),
                   textAlign: ResponsiveLayout.isDesktop(context)
                       ? TextAlign.left
                       : TextAlign.center,
+                  maxLines: 5, // Added max lines
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             );
           },
         ),
         
-        const SizedBox(height: 48),
+        const SizedBox(height: 32), // Reduced spacing
         
         // Call-to-action buttons
         TweenAnimationBuilder(
@@ -422,7 +434,7 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
           tween: Tween<double>(begin: 0, end: 1),
           builder: (context, double value, child) {
             return Transform.translate(
-              offset: Offset(0, 20 * (1 - value)),
+              offset: Offset(0, 15 * (1 - value)), // Reduced offset
               child: Opacity(
                 opacity: value,
                 child: _buildActionButtons(),
@@ -436,8 +448,8 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
 
   Widget _buildActionButtons() {
     return Wrap(
-      spacing: 20,
-      runSpacing: 16,
+      spacing: 16, // Reduced spacing
+      runSpacing: 12, // Reduced spacing
       alignment: ResponsiveLayout.isDesktop(context)
           ? WrapAlignment.start
           : WrapAlignment.center,
@@ -495,5 +507,123 @@ class _ImpressiveHeroSectionState extends State<ImpressiveHeroSection>
         },
       ),
     ];
+  }
+}
+
+// Missing classes that need to be defined or imported
+class ResponsiveContainer extends StatelessWidget {
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+
+  const ResponsiveContainer({
+    super.key,
+    required this.padding,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: padding,
+      child: child,
+    );
+  }
+}
+
+class AnimatedButton extends StatelessWidget {
+  final String text;
+  final IconData icon;
+  final Color color;
+  final Color? textColor;
+  final bool isPrimary;
+  final VoidCallback onPressed;
+
+  const AnimatedButton({
+    super.key,
+    required this.text,
+    required this.icon,
+    required this.color,
+    this.textColor,
+    this.isPrimary = false,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: BoxConstraints(
+        minWidth: ResponsiveLayout.isDesktop(context) ? 180 : 140, // Responsive width
+      ),
+      decoration: BoxDecoration(
+        color: isPrimary ? color : Colors.transparent,
+        borderRadius: BorderRadius.circular(30),
+        border: isPrimary ? null : Border.all(color: color, width: 2),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(30),
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 16,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  icon,
+                  color: isPrimary ? textColor ?? Colors.white : color,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  text,
+                  style: TextStyle(
+                    color: isPrimary ? textColor ?? Colors.white : color,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SocialIcon {
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  SocialIcon({
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+}
+
+class SolidText extends StatelessWidget {
+  final String text;
+  final Color color;
+  final TextStyle? style;
+
+  const SolidText({
+    super.key,
+    required this.text,
+    required this.color,
+    this.style,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: style?.copyWith(color: color) ?? TextStyle(color: color),
+    );
   }
 }

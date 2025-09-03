@@ -7,9 +7,9 @@ class ProjectDetailModal extends StatefulWidget {
   final ProjectData project;
 
   const ProjectDetailModal({
-    Key? key,
+    super.key,
     required this.project,
-  }) : super(key: key);
+  });
 
   @override
   State<ProjectDetailModal> createState() => _ProjectDetailModalState();
@@ -440,7 +440,7 @@ class _ProjectDetailModalState extends State<ProjectDetailModal>
               ),
             ],
           ),
-        )).toList(),
+        )),
       ],
     );
   }

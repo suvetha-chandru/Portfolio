@@ -3,10 +3,11 @@ import '../theme/app_theme.dart';
 import '../widgets/interactive_skill_card.dart';
 
 class InteractiveSkillsShowcase extends StatefulWidget {
-  const InteractiveSkillsShowcase({Key? key}) : super(key: key);
+  const InteractiveSkillsShowcase({super.key});
 
   @override
-  State<InteractiveSkillsShowcase> createState() => _InteractiveSkillsShowcaseState();
+  State<InteractiveSkillsShowcase> createState() =>
+      _InteractiveSkillsShowcaseState();
 }
 
 class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
@@ -14,8 +15,8 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
   late AnimationController _headerController;
   late Animation<double> _headerFadeAnimation;
   late Animation<Offset> _headerSlideAnimation;
-  
-  Map<String, bool> _categoryVisibility = {
+
+  final Map<String, bool> _categoryVisibility = {
     'Mobile Development': false,
     'Backend': false,
     'Tools': false,
@@ -24,32 +25,28 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
   @override
   void initState() {
     super.initState();
-    
+
     _headerController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
     );
 
-    _headerFadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _headerController,
-      curve: Curves.easeOut,
-    ));
+    _headerFadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _headerController, curve: Curves.easeOut),
+    );
 
-    _headerSlideAnimation = Tween<Offset>(
-      begin: const Offset(0, -0.3),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _headerController,
-      curve: Curves.easeOutCubic,
-    ));
+    _headerSlideAnimation =
+        Tween<Offset>(begin: const Offset(0, -0.3), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _headerController,
+            curve: Curves.easeOutCubic,
+          ),
+        );
 
     // Start animations
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _headerController.forward();
-      
+
       // Trigger category animations with delays
       Future.delayed(const Duration(milliseconds: 600), () {
         if (mounted) {
@@ -58,7 +55,7 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
           });
         }
       });
-      
+
       Future.delayed(const Duration(milliseconds: 1000), () {
         if (mounted) {
           setState(() {
@@ -66,7 +63,7 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
           });
         }
       });
-      
+
       Future.delayed(const Duration(milliseconds: 1400), () {
         if (mounted) {
           setState(() {
@@ -106,13 +103,14 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
         level: 'Advanced',
       ),
       SkillData(
-        name: 'Python',
-        category: 'Mobile Development',
+        name: 'JavaScript',
+        category: 'Web Development',
         percentage: 75,
-        icon: Icons.psychology,
+        icon: Icons.code,
         primaryColor: AppTheme.primaryGreen,
         secondaryColor: AppTheme.primaryPurple,
-        description: 'Backend scripting and data analysis capabilities',
+        description:
+            'Dynamic and versatile language for interactive web applications',
         level: 'Intermediate',
       ),
     ];
@@ -127,28 +125,30 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
         icon: Icons.cloud,
         primaryColor: AppTheme.primaryOrange,
         secondaryColor: AppTheme.primaryGreen,
-        description: 'Real-time database, authentication, and cloud storage',
+        description: 'Auth, Firestore, realtime DB, and cloud storage',
         level: 'Advanced',
       ),
+
       SkillData(
-        name: 'Real-time Communication',
+        name: 'Payment Systems',
+        category: 'Backend',
+        percentage: 70,
+        icon: Icons.payments,
+        primaryColor: AppTheme.primaryGreen,
+        secondaryColor: AppTheme.primaryOrange,
+        description: 'Payment gateway integration for Flutter apps',
+        level: 'Intermediate',
+      ),
+
+      SkillData(
+        name: 'AI Integration',
         category: 'Backend',
         percentage: 80,
-        icon: Icons.chat,
-        primaryColor: AppTheme.primaryGreen,
-        secondaryColor: AppTheme.primaryPurple,
-        description: 'Chat systems, video calling, and live data sync',
-        level: 'Advanced',
-      ),
-      SkillData(
-        name: 'Database Management',
-        category: 'Backend',
-        percentage: 75,
-        icon: Icons.storage,
-        primaryColor: AppTheme.primaryPurple,
+        icon: Icons.smart_toy,
+        primaryColor: AppTheme.primaryPurple, 
         secondaryColor: AppTheme.primaryOrange,
-        description: 'Firestore, data modeling, and optimization',
-        level: 'Intermediate',
+        description: 'Connected Flutter apps with AI APIs',
+        level: 'Advanced',
       ),
     ];
   }
@@ -200,11 +200,7 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Colors.white,
-            Color(0xFFF8FAF9),
-            Colors.white,
-          ],
+          colors: [Colors.white, Color(0xFFF8FAF9), Colors.white],
         ),
       ),
       child: Padding(
@@ -285,9 +281,9 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
                   ),
                 ),
               ),
-              
+
               const SizedBox(height: 80),
-              
+
               // Mobile Development Category
               _buildSkillCategory(
                 'Mobile Development',
@@ -299,9 +295,9 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
                 isDesktop,
                 isTablet,
               ),
-              
+
               const SizedBox(height: 60),
-              
+
               // Backend Category
               _buildSkillCategory(
                 'Backend Development',
@@ -313,9 +309,9 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
                 isDesktop,
                 isTablet,
               ),
-              
+
               const SizedBox(height: 60),
-              
+
               // Tools Category
               _buildSkillCategory(
                 'Development Tools',
@@ -356,10 +352,7 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [
-                      primaryColor,
-                      primaryColor.withOpacity(0.7),
-                    ],
+                    colors: [primaryColor, primaryColor.withOpacity(0.7)],
                   ),
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
@@ -370,11 +363,7 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
                     ),
                   ],
                 ),
-                child: Icon(
-                  icon,
-                  color: Colors.white,
-                  size: 32,
-                ),
+                child: Icon(icon, color: Colors.white, size: 32),
               ),
               const SizedBox(width: 20),
               Expanded(
@@ -402,9 +391,9 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
               ),
             ],
           ),
-          
+
           const SizedBox(height: 32),
-          
+
           // Skills Grid
           GridView.builder(
             shrinkWrap: true,
@@ -436,27 +425,18 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [
-                    skill.primaryColor,
-                    skill.secondaryColor,
-                  ],
+                  colors: [skill.primaryColor, skill.secondaryColor],
                 ),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(
-                skill.icon,
-                color: Colors.white,
-                size: 24,
-              ),
+              child: Icon(skill.icon, color: Colors.white, size: 24),
             ),
             const SizedBox(width: 12),
             Text(
@@ -474,10 +454,7 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
           children: [
             Text(
               'Proficiency: ${skill.percentage.round()}%',
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             Text(
@@ -491,20 +468,14 @@ class _InteractiveSkillsShowcaseState extends State<InteractiveSkillsShowcase>
             const SizedBox(height: 16),
             Text(
               skill.description,
-              style: const TextStyle(
-                fontSize: 14,
-                height: 1.5,
-              ),
+              style: const TextStyle(fontSize: 14, height: 1.5),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(
-              'Close',
-              style: TextStyle(color: skill.primaryColor),
-            ),
+            child: Text('Close', style: TextStyle(color: skill.primaryColor)),
           ),
         ],
       ),

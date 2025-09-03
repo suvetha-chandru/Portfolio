@@ -82,9 +82,9 @@ class SpinningLogo extends StatefulWidget {
   final double size;
   
   const SpinningLogo({
-    Key? key,
+    super.key,
     this.size = 60,
-  }) : super(key: key);
+  });
 
   @override
   State<SpinningLogo> createState() => _SpinningLogoState();
@@ -185,10 +185,10 @@ class ShimmerWidget extends StatefulWidget {
   final Duration duration;
 
   const ShimmerWidget({
-    Key? key,
+    super.key,
     required this.child,
     required this.duration,
-  }) : super(key: key);
+  });
 
   @override
   State<ShimmerWidget> createState() => _ShimmerWidgetState();
@@ -255,12 +255,12 @@ class StaggeredListAnimation extends StatelessWidget {
   final Curve curve;
 
   const StaggeredListAnimation({
-    Key? key,
+    super.key,
     required this.children,
     this.delay = const Duration(milliseconds: 100),
     this.duration = const Duration(milliseconds: 600),
     this.curve = Curves.easeOutBack,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -297,12 +297,12 @@ class FadeInAnimation extends StatefulWidget {
   final Curve curve;
 
   const FadeInAnimation({
-    Key? key,
+    super.key,
     required this.child,
     this.duration = const Duration(milliseconds: 600),
     this.delay = Duration.zero,
     this.curve = Curves.easeOut,
-  }) : super(key: key);
+  });
 
   @override
   State<FadeInAnimation> createState() => _FadeInAnimationState();
@@ -375,11 +375,11 @@ class ScaleInAnimation extends StatefulWidget {
   final Duration delay;
 
   const ScaleInAnimation({
-    Key? key,
+    super.key,
     required this.child,
     this.duration = const Duration(milliseconds: 600),
     this.delay = Duration.zero,
-  }) : super(key: key);
+  });
 
   @override
   State<ScaleInAnimation> createState() => _ScaleInAnimationState();
@@ -440,11 +440,11 @@ class TypingAnimation extends StatefulWidget {
   final Duration speed;
 
   const TypingAnimation({
-    Key? key,
+    super.key,
     required this.text,
     this.style,
     this.speed = const Duration(milliseconds: 100),
-  }) : super(key: key);
+  });
 
   @override
   State<TypingAnimation> createState() => _TypingAnimationState();

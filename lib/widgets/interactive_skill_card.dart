@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:math' as math;
 import '../theme/app_theme.dart';
 
 class SkillData {
@@ -33,14 +32,14 @@ class AnimatedCircularProgress extends StatefulWidget {
   final Duration animationDuration;
 
   const AnimatedCircularProgress({
-    Key? key,
+    super.key,
     required this.percentage,
     required this.primaryColor,
     required this.secondaryColor,
     this.size = 80,
     this.isVisible = false,
     this.animationDuration = const Duration(milliseconds: 2000),
-  }) : super(key: key);
+  });
 
   @override
   State<AnimatedCircularProgress> createState() => _AnimatedCircularProgressState();
@@ -190,11 +189,11 @@ class InteractiveSkillCard extends StatefulWidget {
   final VoidCallback? onTap;
 
   const InteractiveSkillCard({
-    Key? key,
+    super.key,
     required this.skill,
     this.isVisible = false,
     this.onTap,
-  }) : super(key: key);
+  });
 
   @override
   State<InteractiveSkillCard> createState() => _InteractiveSkillCardState();
@@ -299,199 +298,210 @@ class _InteractiveSkillCardState extends State<InteractiveSkillCard>
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return SlideTransition(
-      position: _slideAnimation,
-      child: FadeTransition(
-        opacity: _fadeAnimation,
-        child: MouseRegion(
-          onEnter: (_) {
-            setState(() {
-              _isHovered = true;
-            });
-            _hoverController.forward();
-          },
-          onExit: (_) {
-            setState(() {
-              _isHovered = false;
-            });
-            _hoverController.reverse();
-          },
-          child: GestureDetector(
-            onTap: widget.onTap,
-            child: AnimatedBuilder(
-              animation: Listenable.merge([_elevationAnimation, _scaleAnimation]),
-              builder: (context, child) {
-                return Transform.scale(
-                  scale: _scaleAnimation.value,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: widget.skill.primaryColor.withOpacity(0.2),
-                          blurRadius: _elevationAnimation.value,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Card(
-                      elevation: 0,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
+ 
+
+@override
+Widget build(BuildContext context) {
+  return SlideTransition(
+    position: _slideAnimation,
+    child: FadeTransition(
+      opacity: _fadeAnimation,
+      child: MouseRegion(
+        onEnter: (_) {
+          setState(() {
+            _isHovered = true;
+          });
+          _hoverController.forward();
+        },
+        onExit: (_) {
+          setState(() {
+            _isHovered = false;
+          });
+          _hoverController.reverse();
+        },
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedBuilder(
+            animation: Listenable.merge([
+              _scaleAnimation,
+              _elevationAnimation,
+            ]),
+            builder: (context, child) {
+              return Transform.scale(
+                scale: _scaleAnimation.value,
+                child: Container(
+                  constraints: BoxConstraints(
+                    maxWidth: 300, // Add max width constraint
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: widget.skill.primaryColor.withOpacity(0.2),
+                        blurRadius: _elevationAnimation.value,
+                        offset: const Offset(0, 8),
                       ),
-                      child: Container(
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(20),
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              Colors.white,
-                              widget.skill.primaryColor.withOpacity(0.02),
-                            ],
-                          ),
-                          border: Border.all(
-                            color: _isHovered 
-                                ? widget.skill.primaryColor.withOpacity(0.3)
-                                : Colors.grey.withOpacity(0.1),
-                            width: 2,
-                          ),
+                    ],
+                  ),
+                  child: Card(
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.all(20), // Reduced padding
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(20),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Colors.white,
+                            widget.skill.primaryColor.withOpacity(0.02),
+                          ],
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            // Skill Icon and Progress
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        widget.skill.primaryColor,
-                                        widget.skill.secondaryColor,
-                                      ],
-                                    ),
-                                    borderRadius: BorderRadius.circular(12),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: widget.skill.primaryColor.withOpacity(0.3),
-                                        blurRadius: 8,
-                                        offset: const Offset(0, 4),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Icon(
-                                    widget.skill.icon,
-                                    color: Colors.white,
-                                    size: 28,
-                                  ),
-                                ),
-                                AnimatedCircularProgress(
-                                  percentage: widget.skill.percentage,
-                                  primaryColor: widget.skill.primaryColor,
-                                  secondaryColor: widget.skill.secondaryColor,
-                                  size: 60,
-                                  isVisible: widget.isVisible,
-                                ),
-                              ],
-                            ),
-                            
-                            const SizedBox(height: 20),
-                            
-                            // Skill Name
-                            Text(
-                              widget.skill.name,
-                              style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.darkText,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            
-                            const SizedBox(height: 8),
-                            
-                            // Level Badge
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: _getLevelBadgeColor().withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(
-                                  color: _getLevelBadgeColor().withOpacity(0.3),
-                                ),
-                              ),
-                              child: Text(
-                                _getLevelColor(),
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: _getLevelBadgeColor(),
-                                ),
-                              ),
-                            ),
-                            
-                            const SizedBox(height: 12),
-                            
-                            // Description
-                            Text(
-                              widget.skill.description,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                color: AppTheme.lightText,
-                                height: 1.4,
-                              ),
-                              textAlign: TextAlign.center,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            
-                            const SizedBox(height: 16),
-                            
-                            // Animated Progress Bar
-                            Container(
-                              height: 4,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(2),
-                                color: widget.skill.primaryColor.withOpacity(0.1),
-                              ),
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 1500),
-                                curve: Curves.easeOutCubic,
-                                width: widget.isVisible 
-                                    ? (MediaQuery.of(context).size.width * 0.2 * widget.skill.percentage / 100)
-                                    : 0,
+                        border: Border.all(
+                          color: _isHovered 
+                              ? widget.skill.primaryColor.withOpacity(0.3)
+                              : Colors.grey.withOpacity(0.1),
+                          width: 2,
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min, // Add this
+                        children: [
+                          // Skill Icon and Progress
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(10), // Reduced
                                 decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(2),
                                   gradient: LinearGradient(
                                     colors: [
                                       widget.skill.primaryColor,
                                       widget.skill.secondaryColor,
                                     ],
                                   ),
+                                  borderRadius: BorderRadius.circular(10),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: widget.skill.primaryColor.withOpacity(0.3),
+                                      blurRadius: 6,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: Icon(
+                                  widget.skill.icon,
+                                  color: Colors.white,
+                                  size: 24, // Reduced size
+                                ),
+                              ),
+                              AnimatedCircularProgress(
+                                percentage: widget.skill.percentage,
+                                primaryColor: widget.skill.primaryColor,
+                                secondaryColor: widget.skill.secondaryColor,
+                                size: 50, // Reduced size
+                                isVisible: widget.isVisible,
+                              ),
+                            ],
+                          ),
+                          
+                          const SizedBox(height: 16),
+                          
+                          // Skill Name
+                          Text(
+                            widget.skill.name,
+                            style: const TextStyle(
+                              fontSize: 16, // Reduced font size
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.darkText,
+                            ),
+                            textAlign: TextAlign.center,
+                            maxLines: 2, // Add max lines
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          
+                          const SizedBox(height: 6),
+                          
+                          // Level Badge
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: _getLevelBadgeColor().withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: _getLevelBadgeColor().withOpacity(0.3),
+                              ),
+                            ),
+                            child: Text(
+                              _getLevelColor(),
+                              style: TextStyle(
+                                fontSize: 11, // Reduced font size
+                                fontWeight: FontWeight.w600,
+                                color: _getLevelBadgeColor(),
+                              ),
+                            ),
+                          ),
+                          
+                          const SizedBox(height: 10),
+                          
+                          // Description
+                          Text(
+                            widget.skill.description,
+                            style: const TextStyle(
+                              fontSize: 12, // Reduced font size
+                              color: AppTheme.lightText,
+                              height: 1.3,
+                            ),
+                            textAlign: TextAlign.center,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          
+                          const SizedBox(height: 12),
+                          
+                          // Animated Progress Bar
+                          Container(
+                            height: 3,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(2),
+                              color: widget.skill.primaryColor.withOpacity(0.1),
+                            ),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 1500),
+                              curve: Curves.easeOutCubic,
+                              width: widget.isVisible 
+                                  ? (MediaQuery.of(context).size.width * 0.15 * widget.skill.percentage / 100) // Reduced width
+                                  : 0,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(2),
+                                gradient: LinearGradient(
+                                  colors: [
+                                    widget.skill.primaryColor,
+                                    widget.skill.secondaryColor,
+                                  ],
                                 ),
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }

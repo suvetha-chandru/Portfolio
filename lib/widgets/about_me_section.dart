@@ -25,14 +25,14 @@ class _AboutMeSectionState extends State<AboutMeSection>
   @override
   void initState() {
     super.initState();
-    
+
     _scrollController = ScrollController();
-    
+
     _fadeController = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
     );
-    
+
     _slideController = AnimationController(
       duration: const Duration(milliseconds: 1200),
       vsync: this,
@@ -41,24 +41,18 @@ class _AboutMeSectionState extends State<AboutMeSection>
     _fadeAnimation = Tween<double>(
       begin: 0.0,
       end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeOut,
-    ));
+    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeOut));
 
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 0.3),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _slideController,
-      curve: Curves.easeOutCubic,
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(0, 0.3), end: Offset.zero).animate(
+          CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
+        );
 
     // Start initial animations
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _fadeController.forward();
       _slideController.forward();
-      
+
       // Trigger story and image animations immediately
       Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted) {
@@ -68,7 +62,7 @@ class _AboutMeSectionState extends State<AboutMeSection>
           });
         }
       });
-      
+
       // Trigger other animations with delays
       Future.delayed(const Duration(milliseconds: 1000), () {
         if (mounted) {
@@ -94,7 +88,8 @@ class _AboutMeSectionState extends State<AboutMeSection>
         title: 'M.Sc. Computer Science',
         subtitle: 'Bharathidasan University, Trichy',
         period: '2023 - 2025',
-        description: 'Currently pursuing Master\'s degree in Computer Science with 75% aggregate. Focus on advanced software development, mobile app development, and modern programming paradigms.',
+        description:
+            'Completed Master\'s degree in Computer Science with 75% aggregate. Focus on advanced software development, mobile app development, and modern programming paradigms.',
         icon: Icons.school_rounded,
         iconColor: AppTheme.primaryPurple,
       ),
@@ -102,7 +97,8 @@ class _AboutMeSectionState extends State<AboutMeSection>
         title: 'B.Sc. Computer Science',
         subtitle: 'Shrimati Indira Gandhi College, Trichy',
         period: '2020 - 2023',
-        description: 'Graduated with 83% in Computer Science. Built strong foundation in programming, algorithms, data structures, and software engineering principles.',
+        description:
+            'Graduated with 83% in Computer Science. Built strong foundation in programming, algorithms, data structures, and software engineering principles.',
         icon: Icons.code_rounded,
         iconColor: AppTheme.primaryGreen,
       ),
@@ -110,7 +106,8 @@ class _AboutMeSectionState extends State<AboutMeSection>
         title: 'HSC (PCM)',
         subtitle: 'Good Samaritan Public School, Sirkali',
         period: '2020',
-        description: 'Completed Higher Secondary with 79.6% in Physics, Chemistry, and Mathematics. Developed analytical thinking and problem-solving skills.',
+        description:
+            'Completed Higher Secondary with 79.6% in Physics, Chemistry, and Mathematics. Developed analytical thinking and problem-solving skills.',
         icon: Icons.local_library_rounded,
         iconColor: AppTheme.primaryPurple,
       ),
@@ -123,7 +120,8 @@ class _AboutMeSectionState extends State<AboutMeSection>
         title: 'Flutter & Dart – The Complete Guide',
         subtitle: 'Udemy Certification',
         period: 'Jun 2025 - Jul 2025',
-        description: 'Completed comprehensive Flutter development course covering advanced UI/UX design, state management, Firebase integration, and professional app deployment techniques.',
+        description:
+            'Completed comprehensive Flutter development course covering advanced UI/UX design, state management, Firebase integration, and professional app deployment techniques.',
         icon: Icons.verified_outlined,
         iconColor: AppTheme.primaryOrange,
       ),
@@ -142,11 +140,7 @@ class _AboutMeSectionState extends State<AboutMeSection>
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            AppTheme.lightBeige,
-            Color(0xFFFAF9F7),
-            Colors.white,
-          ],
+          colors: [AppTheme.lightBeige, Color(0xFFFAF9F7), Colors.white],
         ),
       ),
       child: FadeTransition(
@@ -213,23 +207,17 @@ class _AboutMeSectionState extends State<AboutMeSection>
                       ],
                     ),
                   ),
-                  
+
                   const SizedBox(height: 80),
-                  
+
                   // Two-Column Layout: Story and Image
                   if (isDesktop)
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          flex: 3,
-                          child: _buildPersonalStory(),
-                        ),
+                        Expanded(flex: 3, child: _buildPersonalStory()),
                         const SizedBox(width: 60),
-                        Expanded(
-                          flex: 2,
-                          child: _buildProfileImage(),
-                        ),
+                        Expanded(flex: 2, child: _buildProfileImage()),
                       ],
                     )
                   else
@@ -240,9 +228,9 @@ class _AboutMeSectionState extends State<AboutMeSection>
                         _buildPersonalStory(),
                       ],
                     ),
-                  
+
                   const SizedBox(height: 80),
-                  
+
                   // Education Timeline - Centered for fresher profile
                   Center(
                     child: ConstrainedBox(
@@ -258,9 +246,9 @@ class _AboutMeSectionState extends State<AboutMeSection>
                       ),
                     ),
                   ),
-                  
+
                   const SizedBox(height: 40),
-                  
+
                   // Certifications Section
                   Center(
                     child: ConstrainedBox(
@@ -269,20 +257,22 @@ class _AboutMeSectionState extends State<AboutMeSection>
                       ),
                       child: InteractiveCard(
                         child: AnimatedTimeline(
-                          sectionTitle: 'Certifications & Professional Development',
+                          sectionTitle:
+                              'Certifications & Professional Development',
                           items: _getCertifications(),
                           isVisible: _isEducationVisible,
                         ),
                       ),
                     ),
                   ),
-                  
+
                   const SizedBox(height: 60),
-                  
+
                   // Download Resume Button
                   Center(
                     child: DownloadResumeButton(
-                      resumeUrl: 'https://example.com/resume.pdf', // Replace with your actual resume URL
+                      resumeUrl:
+                          'https://example.com/resume.pdf', // Replace with your actual resume URL
                       onPressed: () {
                         // Custom action if needed
                         print('Download Resume pressed');
@@ -298,6 +288,8 @@ class _AboutMeSectionState extends State<AboutMeSection>
     );
   }
 
+  // ... existing code ...
+
   Widget _buildPersonalStory() {
     return AnimatedOpacity(
       opacity: _isStoryVisible ? 1.0 : 0.0,
@@ -306,49 +298,50 @@ class _AboutMeSectionState extends State<AboutMeSection>
         backgroundColor: Colors.white.withOpacity(0.8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min, // Add this
           children: [
             const Text(
               'My Story',
               style: TextStyle(
-                fontSize: 28,
+                fontSize: 24, // Reduced font size
                 fontWeight: FontWeight.bold,
                 color: AppTheme.primaryPurple,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16), // Reduced spacing
             const Text(
               'Hello! I\'m Suvetha Chandru, an enthusiastic Flutter Developer with hands-on experience in building mobile applications using Flutter and Firebase. I am passionate about creating user-friendly and efficient solutions with a focus on frontend development and seamless user experiences.',
               style: TextStyle(
-                fontSize: 18,
-                height: 1.6,
+                fontSize: 16, // Reduced font size
+                height: 1.5, // Reduced height
                 color: AppTheme.darkText,
                 fontWeight: FontWeight.w500,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16), // Reduced spacing
             const Text(
-              'I am currently pursuing my M.Sc. Computer Science at Bharathidasan University, Trichy, and have a strong foundation backed by my B.Sc. Computer Science degree. My journey with Flutter development has been enriched through practical learning and the completion of specialized courses.',
+              'I am a fresher with an M.Sc. Computer Science from Bharathidasan University, Trichy and have a strong foundation backed by my B.Sc. Computer Science degree. My journey with Flutter development has been enriched through practical learning and the completion of specialized courses.',
               style: TextStyle(
-                fontSize: 16,
-                height: 1.7,
+                fontSize: 14, // Reduced font size
+                height: 1.5, // Reduced height
                 color: AppTheme.lightText,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16), // Reduced spacing
             const Text(
-              'I specialize in Flutter and Firebase development, with expertise in creating applications featuring real-time communication, collaborative features, and finance tracking. My projects showcase my ability to build comprehensive solutions like logistics apps, skill-sharing platforms, and custom finance trackers.',
+              'I specialize in Flutter and Firebase development, with expertise in creating applications featuring AI integration, payment systems, and finance tracking. My projects showcase my ability to build comprehensive solutions like logistics apps, educational platforms, and custom finance trackers.',
               style: TextStyle(
-                fontSize: 16,
-                height: 1.7,
+                fontSize: 14, // Reduced font size
+                height: 1.5, // Reduced height
                 color: AppTheme.lightText,
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 16), // Reduced spacing
             const Text(
               'I am eager to contribute my skills to innovative projects and continue learning in a professional environment. My goal is to create applications that make a positive impact on users\' lives through intuitive design and robust functionality.',
               style: TextStyle(
-                fontSize: 16,
-                height: 1.7,
+                fontSize: 14, // Reduced font size
+                height: 1.5, // Reduced height
                 color: AppTheme.lightText,
               ),
             ),
@@ -397,9 +390,16 @@ class _AboutMeSectionState extends State<AboutMeSection>
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.image_not_supported, size: 64, color: Colors.grey),
+                          Icon(
+                            Icons.image_not_supported,
+                            size: 64,
+                            color: Colors.grey,
+                          ),
                           SizedBox(height: 8),
-                          Text('Image not found', style: TextStyle(color: Colors.grey)),
+                          Text(
+                            'Image not found',
+                            style: TextStyle(color: Colors.grey),
+                          ),
                         ],
                       ),
                     ),
@@ -419,16 +419,10 @@ class _AboutMeSectionState extends State<AboutMeSection>
           ),
           const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [
-                  AppTheme.primaryPurple,
-                  AppTheme.primaryOrange,
-                ],
+                colors: [AppTheme.primaryPurple, AppTheme.primaryOrange],
               ),
               borderRadius: BorderRadius.circular(20),
             ),

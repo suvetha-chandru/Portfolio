@@ -235,12 +235,12 @@ class BounceWidget extends StatefulWidget {
   final Duration duration;
 
   const BounceWidget({
-    Key? key,
+    super.key,
     required this.child,
     required this.onTap,
     this.scaleFactor = 0.95,
     this.duration = const Duration(milliseconds: 100),
-  }) : super(key: key);
+  });
 
   @override
   State<BounceWidget> createState() => _BounceWidgetState();
@@ -301,11 +301,11 @@ class HoverScaleWidget extends StatefulWidget {
   final Duration duration;
 
   const HoverScaleWidget({
-    Key? key,
+    super.key,
     required this.child,
     this.scale = 1.05,
     this.duration = const Duration(milliseconds: 200),
-  }) : super(key: key);
+  });
 
   @override
   State<HoverScaleWidget> createState() => _HoverScaleWidgetState();
@@ -363,12 +363,12 @@ class ShimmerButton extends StatefulWidget {
   final Duration duration;
 
   const ShimmerButton({
-    Key? key,
+    super.key,
     required this.child,
     required this.onTap,
     this.shimmerColor = Colors.white,
     this.duration = const Duration(milliseconds: 1500),
-  }) : super(key: key);
+  });
 
   @override
   State<ShimmerButton> createState() => _ShimmerButtonState();
@@ -446,13 +446,13 @@ class AnimatedFloatingActionButton extends StatefulWidget {
   final String? tooltip;
 
   const AnimatedFloatingActionButton({
-    Key? key,
+    super.key,
     required this.icon,
     required this.onPressed,
     this.backgroundColor = const Color(0xFF6B46C1),
     this.foregroundColor = Colors.white,
     this.tooltip,
-  }) : super(key: key);
+  });
 
   @override
   State<AnimatedFloatingActionButton> createState() =>
@@ -548,11 +548,11 @@ class ParallaxWidget extends StatelessWidget {
   final ScrollController scrollController;
 
   const ParallaxWidget({
-    Key? key,
+    super.key,
     required this.child,
     required this.scrollController,
     this.speed = 0.5,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -580,12 +580,12 @@ class ScrollTriggeredAnimation extends StatefulWidget {
   final Duration duration;
 
   const ScrollTriggeredAnimation({
-    Key? key,
+    super.key,
     required this.child,
     required this.scrollController,
     this.triggerOffset = 100,
     this.duration = const Duration(milliseconds: 600),
-  }) : super(key: key);
+  });
 
   @override
   State<ScrollTriggeredAnimation> createState() =>
